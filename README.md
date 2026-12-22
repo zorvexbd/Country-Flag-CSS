@@ -32,7 +32,7 @@ A lightweight, pure CSS library to display country flags using simple HTML class
 Add the following line to your HTML `head`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darknexus-top/Country-Flag-CSS@main/dist/css/flags.main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css">
 ```
 
 #### Html Example
@@ -40,7 +40,7 @@ Add the following line to your HTML `head`:
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darknexus-top/Country-Flag-CSS@main/dist/css/flags.main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css">
 </head>
 <body>
 
@@ -56,7 +56,7 @@ Via GitHub
 Clone the repository:
 
 ```bash
-git clone https://github.com/darknexus-top/Country-Flag-CSS.git
+git clone https://github.com/zorvexbd/Country-Flag-CSS.git
 ```
 
 Then include the CSS file in your project:
@@ -128,7 +128,7 @@ Canada ca flag-ca
 Ascension Island ac flag-ac
 
 <p align="center">
-  <a href="https://darknexus-top.github.io/Country-Flag-CSS/">
+  <a href="https://zorvexbd.github.io/Country-Flag-CSS/">
     🔎 Open Flag Explorer
   </a>
 </p>
@@ -164,11 +164,11 @@ This project is open source and available under the MIT License.
 
 Links
 
-[GitHub Repository](https://github.com/darknexus-top/Country-Flag-CSS)
+[GitHub Repository](https://github.com/zorvexbd/Country-Flag-CSS)
 
-[CSS File](https://github.com/darknexus-top/Country-Flag-CSS/blob/main/dist/css/flags.main.css)
+[CSS File](https://github.com/zorvexbd/Country-Flag-CSS/blob/main/dist/css/flags.main.css)
 
-[CDN Link](https://cdn.jsdelivr.net/gh/darknexus-top/Country-Flag-CSS@main/dist/css/flags.main.css)
+[CDN Link](https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css)
 
 Contributing
 
