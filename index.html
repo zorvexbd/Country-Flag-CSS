@@ -1,261 +1,238 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width,initial-scale=1">
-	<title>Flags CSS</title>
-	<link rel="stylesheet" href="dist/css/flags.main.css">
-	<style>
-		*{
-			margin:0;
-			padding:0;
-			box-sizing:border-box;
-		}
-		body{
-			font-family:Arial,sans-serif;
-			background:#f5f5f5;
-		}
-		.header{
-			background:#fff;
-			padding:30px;
-			width: 100%;
-			box-shadow:0 2px 10px rgba(0,0,0,.1);
-		}
-		.header h1{
-			font-size:40px;
-			font-weight:400;
-		}
-		.search-box{
-			padding:20px;
-		}
-		.search-box input{
-			width:100%;
-			padding:18px 20px;
-			border:none;
-			border-radius:20px;
-			background:#fff;
-			font-size:24px;
-			outline:none;
-		}
-			.grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-			gap: 10px;
-			padding: 10px;
-		}
-		.item{
-			text-align:center;
-			cursor:pointer;
-		}
-		.flag-preview{
-			width:100%;
-			height:70px;
-			display:flex;
-			justify-content:center;
-			align-items:center;
-		}
-		.flag{
-			width:50px;
-			height:80px;
-			background-repeat:no-repeat;
-			background-position:center;
-			background-size:contain;
-		}
-		.code{
-			margin-top:10px;
-			font-size:28px;
-		}
-		.dialog{
-			position:fixed;
-			inset:0;
-			background:rgba(0,0,0,.5);
-			display:none;
-			justify-content:center;
-			align-items:center;
-			z-index:9999;
-		}
-		.dialog.show{
-			display:flex;
-		}
-		.dialog-box{
-			width:90%;
-			max-width:500px;
-			background:#fff;
-			border-radius:16px;
-			padding:20px;
-		}
-		.dialog-box h3{
-			margin-bottom:15px;
-		}
-		.preview{
-			text-align:center;
-			margin-bottom:20px;
-		}
-		.preview .flag{
-			width:180px;
-			height:120px;
-			margin:auto;
-		}
-		.code-box{
-			width:100%;
-			padding:12px;
-			border:1px solid #ddd;
-			border-radius:8px;
-			font-family:monospace;
-			font-size:16px;
-		}
-		.buttons{
-			display:flex;
-			gap:10px;
-			margin-top:15px;
-		}
-		.buttons button{
-			flex:1;
-			border:none;
-			border-radius:8px;
-			padding:12px;
-			font-size:16px;
-			cursor:pointer;
-		}
-		.copy-btn{
-			background:#198754;
-			color:#fff;
-		}
-		.close-btn{
-			background:#dc3545;
-			color:#fff;
-		}
-		/* Tablet */
-		@media (max-width: 1024px) {
-			.grid {
-				grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-			}
-		
-			.header h1 {
-				font-size: 32px;
-			}
-			.search-box input {
-				font-size: 20px;
-				padding: 14px 16px;
-			}
-		}
-		/* Large mobile */
-		@media (max-width: 768px) {
-			.grid {
-				grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-			}
-			.header {
-				padding: 20px;
-			}
-			.header h1 {
-				font-size: 26px;
-			}
-			.search-box input {
-				font-size: 18px;
-			}
-			.code {
-				font-size: 20px;
-			}
-		}
-		/* Small mobile */
-		@media (max-width: 480px) {
-			.grid {
-				grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-			}
-			.flag {
-				width: 70px;
-				height: 110px;
-			}
-			.preview .flag {
-				width: 140px;
-				height: 100px;
-			}
-			.code-box {
-				font-size: 14px;
-			}
-		}
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Explore country flags and copy ready-to-use CSS flag classes with ZORVEX.">
+  <title>Flag Explorer — ZORVEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/css/flags.main.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-	<div class="header">
-		<h1>Flags CSS</h1>
-	</div>
-	<div class="search-box"><input type="text" id="search" placeholder="🔍 Search..."></div>
-	<div class="grid" id="grid"></div>
-	<div class="dialog" id="dialog">
-		<div class="dialog-box">
-			<h3>Flag Class</h3>
-			<div class="preview"><i id="previewFlag" class="flag"></i></div><input id="flagClass" class="code-box" readonly>
-			<div class="buttons"><button class="copy-btn" id="copyBtn">Copy</button><button class="close-btn" onclick="closeDialog()">Close</button></div>
-		</div>
-	</div>
-	<script>
-		const grid = document.getElementById("grid");
-		const search = document.getElementById("search");
-		let countries = [];
-		fetch("index.json")
-		.then(res => res.json())
-		.then(data => {
-			countries = data;
-			render(countries);
-		});
-		function render(list){
-			grid.innerHTML = "";
-			list.forEach(item => {
-				const card = document.createElement("div");
-				card.className = "item";
-				card.innerHTML = `
-					<div class="flag-preview">
-						<i class="flag flag-${item.code}"></i>
-					</div>
-					<div class="code">
-						${item.code}
-					</div>
-				`;
-				card.onclick = () => {
-					showDialog(item);
-				};
-				grid.appendChild(card);
-			});
-		}
-		search.addEventListener("input", function(){
-			const q = this.value.toLowerCase();
-			const filtered = countries.filter(item => {
-				return (
-					item.name.toLowerCase().includes(q) ||
-					item.code.toLowerCase().includes(q)
-				);
-			});
-			render(filtered);
-		});
-		const dialog = document.getElementById("dialog");
-		const previewFlag = document.getElementById("previewFlag");
-		const flagClass = document.getElementById("flagClass");
-		function showDialog(item){
-			previewFlag.className =
-				`flag flag-${item.code}`;
-			flagClass.value =
-				`<i class="flag flag-${item.code}"></i>`;
-			dialog.classList.add("show");
-		}
-		function closeDialog(){
-			dialog.classList.remove("show");
-		}
-		document.getElementById("copyBtn").addEventListener("click", () => {
-			navigator.clipboard.writeText(
-				flagClass.value
-			);
-			alert("Copied!");
-		});
-		
-		dialog.addEventListener("click", e => {
-			if(e.target === dialog){
-				closeDialog();
-			}
-		});
-	</script>
-</body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ZORVEX Flag Explorer home">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">ZORVEX<span class="brand-dot">.</span></span>
+    </a>
+    <span class="topbar-label"><span class="status-dot"></span> DEVELOPER TOOL</span>
+    <a class="github-link" href="https://github.com/zorvexbd/Country-Flag-CSS" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> COUNTRY FLAG LIBRARY <span class="eyebrow-line"></span></div>
+      <h1>Flags, made <span>simple.</span></h1>
+      <p class="hero-copy">Explore country flags. Find a country. Copy its CSS class.<br class="desktop-break"> Ready for your next project.</p>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+        <input id="search" type="search" placeholder="Search country or code..." autocomplete="off" aria-label="Search countries">
+        <kbd>/</kbd>
+      </div>
+      <div class="hero-meta">
+        <span><span class="meta-dot"></span> Pure CSS flags</span>
+        <span>·</span>
+        <span id="resultCount">Loading flags…</span>
+      </div>
+    </section>
+
+    <section class="explorer" aria-label="Country flags">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">THE COLLECTION</p>
+          <h2>Explore flags <span class="heading-star">✳</span></h2>
+        </div>
+        <span class="sort-label">A–Z <span aria-hidden="true">⌄</span></span>
+      </div>
+      <div class="grid" id="grid" aria-live="polite">
+        <div class="loading-state"><span class="loader"></span> Loading country flags…</div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon">⌕</span>
+        <h3>No flags found</h3>
+        <p>Try another country name or two-letter code.</p>
+      </div>
+    </section>
+
+    <section class="usage">
+      <div class="usage-icon">&lt;/&gt;</div>
+      <div class="usage-copy">
+        <p class="section-kicker">QUICK INTEGRATION</p>
+        <h2>One class. That's it.</h2>
+        <p>Add the flag stylesheet, then use a country code class in your HTML.</p>
+      </div>
+      <div class="usage-code">
+        <code>&lt;i class="flag flag-us"&gt;&lt;/i&gt;</code>
+        <button id="copyExample" type="button" aria-label="Copy example">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="./">ZORVEX<span>.</span></a>
+    <p>BUILD. CREATE. INNOVATE.</p>
+    <span>© <span id="year"></span> ZORVEX · Country Flag CSS</span>
+  </footer>
+
+  <div class="dialog" id="dialog" aria-hidden="true">
+    <div class="dialog-backdrop" data-close="true"></div>
+    <section class="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <button class="modal-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+      <p class="section-kicker">FLAG PREVIEW</p>
+      <h2 id="dialogTitle">Country</h2>
+      <div class="modal-flag-stage"><i id="previewFlag" class="flag flag-xx" aria-hidden="true"></i></div>
+      <div class="country-code-line">COUNTRY CODE <strong id="previewCode">XX</strong></div>
+      <label class="code-label" for="flagClass">HTML SNIPPET</label>
+      <div class="code-field">
+        <input id="flagClass" readonly spellcheck="false">
+        <button id="copyBtn" type="button">Copy code</button>
+      </div>
+      <p class="modal-hint" id="copyStatus" aria-live="polite">Paste this snippet into your project.</p>
+    </section>
+  </div>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const dialog = document.getElementById("dialog");
+    const previewFlag = document.getElementById("previewFlag");
+    const flagClass = document.getElementById("flagClass");
+    const copyStatus = document.getElementById("copyStatus");
+    let countries = [];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function safeText(value) {
+      return String(value ?? "");
+    }
+
+    function render(list) {
+      grid.replaceChildren();
+      resultCount.textContent = `${list.length} ${list.length === 1 ? "flag" : "flags"} available`;
+      emptyState.hidden = list.length !== 0;
+
+      const fragment = document.createDocumentFragment();
+      list.forEach(item => {
+        const code = safeText(item.code).toLowerCase();
+        const name = safeText(item.name) || code.toUpperCase();
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "flag-card";
+        card.setAttribute("aria-label", `View ${name} flag`);
+        card.innerHTML = `
+          <span class="flag-stage"><i class="flag flag-${code}" aria-hidden="true"></i></span>
+          <span class="flag-country">${escapeHTML(name)}</span>
+          <span class="flag-code">${escapeHTML(code.toUpperCase())}</span>
+        `;
+        card.addEventListener("click", () => showDialog(item));
+        fragment.appendChild(card);
+      });
+      grid.appendChild(fragment);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    async function loadCountries() {
+      try {
+        const response = await fetch("./index.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid country data");
+        countries = data.filter(item => item && item.code).sort((a, b) =>
+          safeText(a.name).localeCompare(safeText(b.name))
+        );
+        render(countries);
+      } catch (error) {
+        grid.innerHTML = '<div class="load-error">Could not load <code>index.json</code>. Make sure the file is in the project root and valid JSON.</div>';
+        resultCount.textContent = "Unable to load flags";
+        console.error("Flag data loading failed:", error);
+      }
+    }
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      render(countries.filter(item =>
+        safeText(item.name).toLowerCase().includes(query) ||
+        safeText(item.code).toLowerCase().includes(query)
+      ));
+    });
+
+    function showDialog(item) {
+      const code = safeText(item.code).toLowerCase();
+      const name = safeText(item.name) || code.toUpperCase();
+      document.getElementById("dialogTitle").textContent = name;
+      document.getElementById("previewCode").textContent = code.toUpperCase();
+      previewFlag.className = `flag flag-${code}`;
+      flagClass.value = `<i class="flag flag-${code}"></i>`;
+      copyStatus.textContent = "Paste this snippet into your project.";
+      dialog.classList.add("show");
+      dialog.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      document.getElementById("closeDialog").focus();
+    }
+
+    function closeDialog() {
+      dialog.classList.remove("show");
+      dialog.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    async function copyText(value, statusElement) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = value;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          const copied = document.execCommand("copy");
+          temp.remove();
+          if (!copied) throw new Error("Copy command failed");
+        }
+        statusElement.textContent = "Copied to clipboard ✓";
+      } catch {
+        statusElement.textContent = "Copy failed. Please select and copy manually.";
+      }
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", () =>
+      copyText(flagClass.value, copyStatus)
+    );
+    document.getElementById("copyExample").addEventListener("click", event => {
+      const button = event.currentTarget;
+      copyText('<i class="flag flag-us"></i>', button);
+      button.textContent = "Copied ✓";
+      setTimeout(() => button.textContent = "Copy", 1600);
+    });
+    document.getElementById("closeDialog").addEventListener("click", closeDialog);
+    dialog.addEventListener("click", event => {
+      if (event.target.dataset.close === "true") closeDialog();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeDialog();
+      if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+
+    loadCountries();
+  </script>
+</body>
 </html>
