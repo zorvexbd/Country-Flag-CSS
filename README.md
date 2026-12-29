@@ -1,57 +1,49 @@
-# Country Flag CSS
+<div align="center">
 
-A lightweight, pure CSS library to display country flags using simple HTML classes. No images or external assets required — just vector-based flags rendered entirely with CSS.
+# 🌍 Country Flag CSS
 
-## Features
+**A lightweight CSS flag library by ZORVEX.**
 
-- ✅ **Pure CSS** — No images, no SVGs, no external files
-- ✅ **Lightweight** — Minimal footprint for faster page loads
-- ✅ **Easy to use** — Just add a CSS class to any element
-- ✅ **Vector quality** — Flags scale without losing quality
-- ✅ **CDN available** — Ready to use via jsDelivr
+Display country flags in your web projects with simple HTML classes — no JavaScript framework required.
 
-## Flags
-<p>
-  <img src="/dist/flags/BD.svg" width="50">
-  <img src="/dist/flags/IR.svg" width="50">
-  <img src="/dist/flags/BR.svg" width="50">
-  <img src="/dist/flags/CA.svg" width="50">
-  <img src="/dist/flags/CI.svg" width="50">
-  <img src="/dist/flags/CU.svg" width="50">
-  <img src="/dist/flags/BF.svg" width="50">
-  <img src="/dist/flags/BL.svg" width="50">
-  <img src="/dist/flags/BN.svg" width="50">
-  <img src="/dist/flags/US.svg" width="50">
-  <img src="/dist/flags/PK.svg" width="50">
-  <img src="/dist/flags/SA.svg" width="40">
-</p>
-## Installation
+[![Live Demo](https://img.shields.io/badge/Live-Flag%20Explorer-ff3548?style=for-the-badge&logo=googlechrome&logoColor=white)](https://zorvexbd.github.io/Country-Flag-CSS/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-171717?style=for-the-badge&logo=github)](https://github.com/zorvexbd/Country-Flag-CSS)
+[![License](https://img.shields.io/badge/License-MIT-16a36a?style=for-the-badge)](LICENSE)
 
-### Via CDN (Recommended)
+<br>
 
-Add the following line to your HTML `head`:
+**BUILD. CREATE. INNOVATE.**
+
+</div>
+
+---
+
+## ✨ Overview
+
+Country Flag CSS is a simple, lightweight library for displaying country flags through CSS classes. Add the stylesheet to your project and use a country code class to show the flag you need.
+
+Explore the available flags in the interactive **ZORVEX Flag Explorer**:
+
+### [🚀 Open Country Flag Explorer](https://zorvexbd.github.io/Country-Flag-CSS/)
+
+The explorer features:
+- 🔎 Search countries by name or two-letter code.
+- 🏳️ Browse flags in a responsive grid.
+- 👁️ Preview a flag and its country code.
+- 📋 Copy the ready-to-use HTML snippet.
+- 📱 Responsive layout for desktop, tablet and mobile.
+
+## 🚀 Quick Start
+
+### Option 1 — Use jsDelivr CDN
+
+Add the stylesheet inside your HTML `<head>`:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css">
 ```
 
-#### Html Example
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css">
-</head>
-<body>
-
-<i class="flag flag-us"></i>
-<i class="flag flag-in"></i>
-
-</body>
-</html>
-```
-
-Via GitHub
+### Option 2 — Download or clone
 
 Clone the repository:
 
@@ -59,121 +51,161 @@ Clone the repository:
 git clone https://github.com/zorvexbd/Country-Flag-CSS.git
 ```
 
-Then include the CSS file in your project:
+Include the stylesheet using its local path:
 
 ```html
-<link rel="stylesheet" href="path/to/dist/css/flags.main.css">
+<link rel="stylesheet" href="dist/css/flags.main.css">
 ```
 
-Usage
+## 💻 Usage
 
-Display a flag by creating an element with the flag class followed by the country code:
+Add an element with the `flag` class and the relevant lowercase country code:
 
 ```html
 <!-- United States -->
-<i class="flag flag-us"></i>
+<i class="flag flag-us" aria-label="United States"></i>
 
-<!-- Ascension Island -->
-<i class="flag flag-ac"></i>
+<!-- Bangladesh -->
+<i class="flag flag-bd" aria-label="Bangladesh"></i>
+
+<!-- Saudi Arabia -->
+<i class="flag flag-sa" aria-label="Saudi Arabia"></i>
 
 <!-- United Kingdom -->
-<i class="flag flag-gb"></i>
+<i class="flag flag-gb" aria-label="United Kingdom"></i>
 ```
 
-Size Control
-
-By default, flags are displayed at 1em × 0.75em. You can easily resize them using CSS:
+### Complete HTML example
 
 ```html
-<!-- Small flags -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Flag Project</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css">
+</head>
+<body>
+  <h1>My Country</h1>
+  <p>
+    <i class="flag flag-bd" aria-label="Bangladesh"></i>
+    Bangladesh
+  </p>
+</body>
+</html>
+```
+
+## 📐 Customize Flag Size
+
+The flag size can be adjusted with the CSS `font-size` property:
+
+```html
 <i class="flag flag-us" style="font-size: 1rem;"></i>
-
-<!-- Medium flags -->
-<i class="flag flag-gb" style="font-size: 2rem;"></i>
-
-<!-- Large flags -->
-<i class="flag flag-ac" style="font-size: 4rem;"></i>
+<i class="flag flag-us" style="font-size: 2rem;"></i>
+<i class="flag flag-us" style="font-size: 4rem;"></i>
 ```
 
-With Other Elements
+You can also place flags beside text or other elements:
 
 ```html
-<span>
-  <i class="flag flag-fr"></i> France
-</span>
-
-<span>
-  <i class="flag flag-de"></i> Germany
-</span>
-
-<span>
-  <i class="flag flag-jp"></i> Japan
-</span>
+<span><i class="flag flag-fr"></i> France</span>
+<span><i class="flag flag-de"></i> Germany</span>
+<span><i class="flag flag-jp"></i> Japan</span>
 ```
 
-Available Flags
+## 🌐 Available Flags
 
-The library includes flags for all countries, dependencies, and special regions. Use the standard ISO 3166-1 alpha-2 country codes:
+The library includes country, territory, dependency and special-region flags available in the repository.
 
-Country Code Example
-United States us flag-us
-United Kingdom gb flag-gb
-France fr flag-fr
-Germany de flag-de
-Japan jp flag-jp
-Brazil br flag-br
-India in flag-in
-Australia au flag-au
-Canada ca flag-ca
-Ascension Island ac flag-ac
+Use the two-letter lowercase code in the class name:
 
-<p align="center">
-  <a href="https://zorvexbd.github.io/Country-Flag-CSS/">
-    🔎 Open Flag Explorer
-  </a>
-</p>
+| Country / Region | Code | CSS class |
+|---|:---:|---|
+| Bangladesh | `bd` | `flag-bd` |
+| Saudi Arabia | `sa` | `flag-sa` |
+| United States | `us` | `flag-us` |
+| United Kingdom | `gb` | `flag-gb` |
+| Canada | `ca` | `flag-ca` |
+| Brazil | `br` | `flag-br` |
+| France | `fr` | `flag-fr` |
+| Germany | `de` | `flag-de` |
+| India | `in` | `flag-in` |
+| Japan | `jp` | `flag-jp` |
+| Australia | `au` | `flag-au` |
+| Ascension Island | `ac` | `flag-ac` |
 
-For a complete list of all available country codes, please refer to the repository.
+For the complete available list, browse the [Flag Explorer](https://zorvexbd.github.io/Country-Flag-CSS/).
 
-Browser Support
+## 📦 CDN
 
-Supports all modern browsers:
+**Latest main branch stylesheet:**
 
-· Chrome / Edge (latest)
-· Firefox (latest)
-· Safari (latest)
-· Opera (latest)
-· Mobile browsers (iOS Safari, Android Chrome)
-Repository Structure
-
+```text
+https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css
 ```
+
+You can use the same URL in your HTML `<link>` element. For production projects that need a fixed version, pin the CDN URL to a release tag or commit instead of tracking `@main`.
+
+## 🌍 Browser Compatibility
+
+The library is intended for modern browsers, including:
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
+- Modern Android and iOS browsers
+
+Rendering may depend on the CSS features used by the stylesheet and the browser version.
+
+## 📁 Project Structure
+
+```text
 Country-Flag-CSS/
 ├── dist/
 │   ├── css/
-│   ├   └── flags.main.css    # Main CSS file
+│   │   └── flags.main.css
 │   └── flags/
 │       ├── AC.svg
-├── src/                      # Source files
-├── README.md                 # This file
-└── LICENSE                   # License information
+│       └── ...
+├── src/
+├── index.html
+├── index.json
+├── style.css
+├── README.md
+└── LICENSE
 ```
 
-License
+## 🤝 Contributing
 
-This project is open source and available under the MIT License.
+Contributions are welcome!
 
-Links
+1. Fork this repository.
+2. Create a feature branch.
+3. Make your changes and test them.
+4. Commit your changes.
+5. Open a Pull Request.
 
-[GitHub Repository](https://github.com/zorvexbd/Country-Flag-CSS)
+For bugs or feature requests, please open an issue on GitHub.
 
-[CSS File](https://github.com/zorvexbd/Country-Flag-CSS/blob/main/dist/css/flags.main.css)
+## 📄 License
 
-[CDN Link](https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css)
+This project is distributed under the [MIT License](LICENSE).
 
-Contributing
+## 🔗 Links
 
-Contributions are welcome! Feel free to submit issues, feature requests, or pull requests to improve the library.
+- **Live Flag Explorer:** https://zorvexbd.github.io/Country-Flag-CSS/
+- **GitHub Repository:** https://github.com/zorvexbd/Country-Flag-CSS
+- **CSS Stylesheet:** https://github.com/zorvexbd/Country-Flag-CSS/blob/main/dist/css/flags.main.css
+- **jsDelivr CDN:** https://cdn.jsdelivr.net/gh/zorvexbd/Country-Flag-CSS@main/dist/css/flags.main.css
 
 ---
 
-Made with ❤️ by darknexus-top
+<div align="center">
+
+**Made with ❤️ by [ZORVEX](https://github.com/zorvexbd)**
+
+*BUILD. CREATE. INNOVATE.*
+
+</div>
